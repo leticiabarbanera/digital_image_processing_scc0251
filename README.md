@@ -2,14 +2,14 @@
 
 This repository implements a comprehensive high-dimensional image processing pipeline to decode the visual DNA of the Milan Fashion Week Autumn/Winter 2026. By eschewing "black-box" deep learning in favor of **Classical Computer Vision Descriptors**, this project achieves high interpretability in mapping the stylistic boundaries and core aesthetic manifolds between luxury brands (such as Armani, Missoni, Diesel, and others).
 
-## 🧥 Project Strategic Overview
+## Project Strategic Overview
 
 Fashion imagery presents a significant challenge for automated computer vision analysis due to non-standardized image resolutions, inconsistent runway/studio lighting, and high-frequency textural noise. This project engineers an interpretable, multi-stage pipeline to:
 1. **Standardize High-Variance Raw Data:** Pre-process 494 pairs of high-resolution fashion silhouettes and administrative segmentation masks.
 2. **Multimodal Feature Engineering:** Extract 9,838 primitive visual descriptors spanning Color Dynamics, Structural Textures, Surface Prints, and Boundary Geometries.
 3. **Manifold Discovery & Clustering:** Reduce dimensionality via modular decomposition and organize the latent aesthetic space using density-based (DBSCAN) and centroid-based (K-Means) clustering topologies.
 
-## 🛠️ Engineering Pipeline & Technical Implementation
+## Engineering Pipeline & Technical Implementation
 
 ### 1. Advanced Pre-processing & Signal Enhancement
 To ensure downstream feature extractors capture true garment signatures rather than environmental artifacts, the input vectors undergo rigorous mathematical standardization:
@@ -36,7 +36,7 @@ The heuristic engineering phase yielded an exhaustive feature matrix of **9,838 
 * **Correlation Pruning:** Formulated a massive pairwise Pearson correlation matrix across all remaining active features, pruning elements that demonstrated severe multi-collinearity ($r > 0.93$) to avoid mathematical redundancy.
 * **Modular PCA Architecture:** Instead of a global PCA—which scrambles feature semantics—Principal Component Analysis was executed independently *within each specific descriptor family*. This preserved interpretability, capturing the top orthogonal eigenvectors per domain before concatenating them into a final condensed **25-dimensional master latent space** retaining >90% of global aesthetic variance.
 
-## 📊 Unsupervised Learning & Aesthetic Insights
+## Unsupervised Learning & Aesthetic Insights
 
 ### Discovery of the "Fashion Backbone"
 * **Space Density Assessment:** Benchmarked the master 25D vector space using the **Hopkins Statistic**, yielding an empirical score of **0.9774**. This mathematically proved a highly non-random, clustered topological structure within the collection dataset.
